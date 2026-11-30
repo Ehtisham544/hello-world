@@ -37,7 +37,15 @@ Set `"style": N` in the spec, where N = (video number NNN) mod 4 → 0 classic (
 ## Real-footage backgrounds (media library)
 Each beat/slide automatically gets a matching real background video/photo from `media/` (tags: students, study, exam, campus, city, china, graduation, documents, money) chosen from its text. To force one, add `"bg": "<tag>"` to a beat (Shorts) or to a slide/item (long videos), e.g. `"bg": "money"` for stipend lines, `"documents"` for document lists, `"graduation"` for wins/CTA, `"city"`/`"china"` for places, `"campus"` for universities. Use a variety of tags across the video.
 
-## 3. Render
+## 2b. Slot C uses the DIALOGUE format (since 1 Dec 2026)
+Evening tips Shorts are a conversation between a curious student ("S") and Lumi, the channel's lantern-robot guide ("L"), with animated info cards. Write a dialogue spec like `sic/example_dialogue_spec.json`:
+- 9–13 lines, total ≈ 40–55 s. Line 1: the student asks the hook question. Lumi answers with the facts; the student asks follow-ups viewers would ask. Last line: a short student reaction.
+- `say`: spoken text (spell out numbers, space acronyms). `sub`: on-screen subtitle, ≤ 45 characters.
+- `card` types: `title` {kicker ≤ 18 chars, big ≤ 7 chars, stamp ≤ 14 chars}; `checklist` {title, items ≤ 4, each ≤ 24 chars, optional "pending": true to show unticked before the answer}; `payslip` {title, rows [[label, number]] ≤ 3, "reveal": 0 before / 1 when the amounts are said}; `steps` {title, items ≤ 3, each ≤ 28 chars, optional "pending"}; `warning` {title, big ≤ 3 chars, text ≤ 30 chars}. Card titles ≤ 16 chars, CAPS.
+- `end`: {line1, line2, line3} share/follow ending (vary the wording).
+Render: `cd /home/claude/hello-world/sic && SPEC=/home/claude/spec.json OUT=/home/claude/short.mp4 bash make_dialogue.sh` (~5 min), then check 3 frames as usual (text must fit inside cards). The `style` field does not apply to dialogue videos.
+
+## 3. Render (Slot A: template Shorts; Slot C: see 2b)
 ```
 cd /home/claude/hello-world/sic
 SPEC=/home/claude/spec.json OUT=/home/claude/short.mp4 bash make_short.sh

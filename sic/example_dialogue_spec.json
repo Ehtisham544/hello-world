@@ -1,0 +1,17 @@
+{
+ "header": "CSC SCHOLARSHIP",
+ "lines": [
+  {"who": "S", "say": "Wait. China pays international students to study there? Is that true?", "sub": "China pays you to study there?", "card": {"type": "title", "kicker": "STUDY IN", "big": "CHINA", "stamp": "TRUE?"}},
+  {"who": "L", "say": "It's true. It's called the Chinese Government Scholarship. Most people just say C S C.", "sub": "It's called the CSC scholarship.", "card": {"type": "title", "kicker": "CHINESE GOVERNMENT", "big": "CSC", "stamp": "FULLY FUNDED"}},
+  {"who": "L", "say": "Your tuition is free. Your dorm is free. And you get medical insurance.", "sub": "Tuition, dorm, insurance: free.", "card": {"type": "checklist", "title": "WHAT YOU GET", "items": ["Tuition: ¥0", "University dorm", "Medical insurance"]}},
+  {"who": "S", "say": "Okay, but what about money to live?", "sub": "And money to live?", "card": {"type": "payslip", "title": "EVERY MONTH", "rows": [["Bachelor's", 2500], ["Master's", 3000], ["PhD", 3500]], "reveal": 0}},
+  {"who": "L", "say": "Every month. Two thousand five hundred yuan for bachelor's, three thousand for master's, and three thousand five hundred for P H D.", "sub": "¥2,500 · ¥3,000 · ¥3,500 a month.", "card": {"type": "payslip", "title": "EVERY MONTH", "rows": [["Bachelor's", 2500], ["Master's", 3000], ["PhD", 3500]], "reveal": 1}},
+  {"who": "S", "say": "So who can apply?", "sub": "Who can apply?", "card": {"type": "checklist", "title": "WHO CAN APPLY", "items": ["Not a Chinese citizen", "Bachelor's: under 25", "Master's: under 35", "PhD: under 40"], "pending": true}},
+  {"who": "L", "say": "Anyone who isn't a Chinese citizen. Under twenty five for bachelor's, under thirty five for master's, and under forty for a P H D.", "sub": "Any nationality. Age limits by level.", "card": {"type": "checklist", "title": "WHO CAN APPLY", "items": ["Not a Chinese citizen", "Bachelor's: under 25", "Master's: under 35", "PhD: under 40"]}},
+  {"who": "S", "say": "How do I actually start?", "sub": "How do I start?", "card": {"type": "steps", "title": "HOW YOU GET IN", "items": ["Pick a university", "Find its agency number", "Apply: CSC portal + university"], "pending": true}},
+  {"who": "L", "say": "Pick a university. Find its agency number. Then apply on the C S C portal, and on the university's own website.", "sub": "University → agency number → apply twice.", "card": {"type": "steps", "title": "HOW YOU GET IN", "items": ["Pick a university", "Find its agency number", "Apply: CSC portal + university"]}},
+  {"who": "L", "say": "One warning. You only get one Type B application per year. So choose your university wisely.", "sub": "Only ONE Type B application a year.", "card": {"type": "warning", "title": "ONE RULE", "big": "1", "text": "Type B application per year"}},
+  {"who": "S", "say": "Okay. I'm applying.", "sub": "Okay. I'm applying.", "card": {"type": "title", "kicker": "CSC 2027", "big": "APPLY", "stamp": "FREE · NO AGENT"}}
+ ],
+ "end": {"line1": "Send this to a friend", "line2": "who wants to study in China", "line3": "Follow for the next one"}
+}
