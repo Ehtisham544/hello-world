@@ -22,10 +22,10 @@ Owner (SHAM) gave full control: research, script, render and post **without aski
 - Vary the HOOK style every time and never reuse a hook from the last 15 rows of posted.md. Rotate styles: question ("What if…?"), shocking fact ("This university pays you ¥3,500 a month"), urgency ("Deadline in 30 days!"), myth-buster ("You DON'T need an agent"), countdown ("3 things…"), "Stop scrolling if you want to study in China…".
 - Vary title wording and the order/angle of facts (eligibility-first, money-first, steps-first, deadline-first). Vary emojis.
 
-## 1c. Template rotation (anti-"template content" policy)
+## 1c. (Retired) template rotation — only for the fallback template maker
 Set `"style": N` in the spec, where N = (video number NNN) mod 4 → 0 classic (gold/red, male US voice), 1 ocean (blue, British male voice), 2 boxed (white caption boxes, deep male voice), 3 sunset (orange/purple, female voice). Also vary the number of beats (13–19), the order of information and the hook style, so no two consecutive videos have the same structure.
 
-## 2. Write the spec (JSON) — see `sic/example_spec.json`
+## 2. (Fallback only) old beats spec — use 2b instead — see `sic/example_spec.json`
 `{"header": "...", "beats": [ {"say": ..., "cap": ..., "emo": ...}, ... ]}`
 - `header`: topic pill, UPPERCASE, max ~28 chars, e.g. `"WUHAN UNIVERSITY  ·  CSC 2027"` or `"CSC TIPS"`.
 - 14–19 beats, total voice ≈ 45–58 s. Beat 1 = scroll-stopping hook (question / bold promise). Last two beats: "Save this and send it to a friend who needs it." and "Follow for a new fully funded scholarship every day."
