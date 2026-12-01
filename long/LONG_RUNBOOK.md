@@ -13,26 +13,21 @@ Take the FIRST row in `long/long_topics.md` with status `todo` (or `ready` = alr
 Use official sources (campuschina.org, studyinchina.csc.edu.cn, university admission pages, Chinese embassy/consulate notices, provincial government pages) plus https://cscguideofficials.com/ for leads. Only state facts confirmed in a source fetched this run. Never invent deadlines, agency numbers, amounts. Audience: students from all countries, English.
 Standard Chinese Government Scholarship stipends (OK to state): Bachelor CNY 2,500 / Master 3,000 / PhD 3,500 per month.
 
-## 3. Write the spec — copy the structure of `long/example_long_spec.json`
-`{"title": ..., "thumb": {"tag","big","line1","line2","emo"}, "slides": [...]}`
-- Slide kinds: `intro` (title, sub, 2–3 items voice only), `chapter` (num "01".., title, 1 short item), `list` (chapter label like "STEP 2 · PROFESSOR", title, 3–6 items each with `say`, `b`, `emo`), `outro` (title, sub, 2–3 items).
-- Target ≈ 1,250–1,450 spoken words total (≈ 8–10 min). 8–10 chapters.
-- `say`: natural spoken English, 1–3 sentences; spell out numbers; space acronyms ("C S C", "P H D", "H S K"); URLs spoken ("campus china dot org").
-- `b`: bullet ≤ 42 characters, one `*gold*` phrase. `emo`: one common emoji.
-- Thumb: `big` ≤ 9 chars (e.g. "CSC 2027", "TOP 10"), `line1`/`line2` ≤ 13 chars each, ALL CAPS.
-- Intro: hook in the first sentence + promise of the video + "save this video".
-- Outro: recap + "Every day on this channel we share a new fully funded scholarship… subscribe" + ask for comments.
-
-## Real-footage backgrounds (media library)
-Each beat/slide automatically gets a matching real background video/photo from `media/` (tags: students, study, exam, campus, city, china, graduation, documents, money) chosen from its text. To force one, add `"bg": "<tag>"` to a beat (Shorts) or to a slide/item (long videos), e.g. `"bg": "money"` for stipend lines, `"documents"` for document lists, `"graduation"` for wins/CTA, `"city"`/`"china"` for places, `"campus"` for universities. Use a variety of tags across the video.
+## 3. Write the spec — DIALOGUE format (owner's decision, 1 Dec 2026)
+Long videos use the same student + Lumi dialogue format as the Shorts, in widescreen. Write a spec like `sic/example_dialogue_spec.json` with:
+- `"format": "long"`, `"student"`: alternate "m"/"f" between long videos, `"scene"`: alternate "night"/"dusk".
+- `"thumb"`: {"tag": "FULLY FUNDED" (or similar ≤ 16 chars), "big": ≤ 9 chars (e.g. "CSC 2027", "TOP 10"), "line1"/"line2": ≤ 13 chars each, CAPS, "at": 3}.
+- 90–130 lines, ≈ 1,250–1,450 spoken words total (8–10 min). Structure: 2–4 intro lines (student hook question + Lumi promises what the video covers + "save this video"), then 7–9 chapters. Each chapter starts with a line from Lumi whose card is `{"type":"chapter","num":"01","title":"<chapter title ≤ 32 chars>"}` and whose `say` names the chapter; then 8–14 lines of conversation with the info cards (same card types and limits as the Shorts runbook 2b: title, checklist, payslip, steps, warning). The student asks realistic follow-up questions; Lumi explains clearly. End with a recap, "subscribe" line and a comment prompt; `end` card text.
+- `say` natural spoken English; `sub` ≤ 60 characters.
 
 ## 4. Render
 ```
-cd /home/claude/hello-world/long
-LSPEC=/home/claude/long_spec.json OUT=/home/claude/long.mp4 THUMB=/home/claude/thumb.jpg bash make_long.sh
+cd /home/claude/hello-world/sic
+SPEC=/home/claude/long_spec.json OUT=/home/claude/long.mp4 bash make_dialogue.sh > /tmp/long_render.log 2>&1 &
 ```
-Prints chapter timestamps at the end (also `long/chapters.txt`). Check 3 frames (`ffmpeg -ss T -i /home/claude/long.mp4 -frames:v 1 f.png`, Read them): no overflowing text. Check the thumbnail image too.
-
+Run it in the background and poll (`tail /tmp/long_render.log`) — it takes ~10–20 min. Chapters are written to `/home/claude/long.mp4.chapters.txt` (use them in the description). Then make the thumbnail:
+`python3 /home/claude/hello-world/sic/thumb_dialogue.py /home/claude/long.mp4 /home/claude/long_spec.json /home/claude/thumb.jpg`
+Check 3 frames of the video and the thumbnail (Read them): no overflowing text.
 Before hosting: the mp4 must be under 95 MB (GitHub limit). If larger, re-encode: `ffmpeg -i in.mp4 -c:v libx264 -crf 28 -preset veryfast -c:a copy out.mp4`.
 
 ## 5. Host (public links) on branch `long-videos` (keep only the newest files)

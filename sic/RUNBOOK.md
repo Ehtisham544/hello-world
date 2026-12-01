@@ -37,19 +37,20 @@ Set `"style": N` in the spec, where N = (video number NNN) mod 4 → 0 classic (
 ## Real-footage backgrounds (media library)
 Each beat/slide automatically gets a matching real background video/photo from `media/` (tags: students, study, exam, campus, city, china, graduation, documents, money) chosen from its text. To force one, add `"bg": "<tag>"` to a beat (Shorts) or to a slide/item (long videos), e.g. `"bg": "money"` for stipend lines, `"documents"` for document lists, `"graduation"` for wins/CTA, `"city"`/`"china"` for places, `"campus"` for universities. Use a variety of tags across the video.
 
-## 2b. Slot C uses the DIALOGUE format (since 1 Dec 2026)
-Evening tips Shorts are a conversation between a curious student ("S") and Lumi, the channel's lantern-robot guide ("L"), with animated info cards. Write a dialogue spec like `sic/example_dialogue_spec.json`:
-- 9–13 lines, total ≈ 40–55 s. Line 1: the student asks the hook question. Lumi answers with the facts; the student asks follow-ups viewers would ask. Last line: a short student reaction.
+## 2b. ALL Shorts use the DIALOGUE format (owner's decision, 1 Dec 2026)
+Every Short (Slot A and Slot C) is a conversation between a curious student ("S") and Lumi, the channel's lantern-robot guide ("L"), with animated info cards. Write the spec like `sic/example_dialogue_spec.json` (this replaces the old beats spec and `style`):
+- `"format": "short"`. Variety (YouTube anti-template policy): `"student"` = "f" when NNN is even, "m" when odd; `"scene"` = "dusk" when (NNN // 2) is even, else "night".
+- 9–13 lines, total ≈ 40–55 s. Line 1: the student asks the hook question (vary the hook style as in 1b). Lumi answers with the facts; the student asks the follow-ups viewers would ask. Last line: a short student reaction. Vary which card types you use and their order between videos.
 - `say`: spoken text (spell out numbers, space acronyms). `sub`: on-screen subtitle, ≤ 45 characters.
-- `card` types: `title` {kicker ≤ 18 chars, big ≤ 7 chars, stamp ≤ 14 chars}; `checklist` {title, items ≤ 4, each ≤ 24 chars, optional "pending": true to show unticked before the answer}; `payslip` {title, rows [[label, number]] ≤ 3, "reveal": 0 before / 1 when the amounts are said}; `steps` {title, items ≤ 3, each ≤ 28 chars, optional "pending"}; `warning` {title, big ≤ 3 chars, text ≤ 30 chars}. Card titles ≤ 16 chars, CAPS.
+- `card` types: `title` {kicker ≤ 18 chars, big ≤ 7 chars, stamp ≤ 14 chars}; `checklist` {title, items ≤ 4, each ≤ 24 chars, optional "pending": true to show unticked before the answer}; `payslip` {title, rows [[label, number]] ≤ 3, "reveal": 0 before / 1 when the amounts are said, optional "cur" (default "¥"), "label"}; `steps` {title, items ≤ 3, each ≤ 28 chars, optional "pending"}; `warning` {title, big ≤ 3 chars, text ≤ 30 chars}. Card titles ≤ 16 chars, CAPS.
 - `end`: {line1, line2, line3} share/follow ending (vary the wording).
-Render: `cd /home/claude/hello-world/sic && SPEC=/home/claude/spec.json OUT=/home/claude/short.mp4 bash make_dialogue.sh` (~5 min), then check 3 frames as usual (text must fit inside cards). The `style` field does not apply to dialogue videos.
 
-## 3. Render (Slot A: template Shorts; Slot C: see 2b)
+## 3. Render (dialogue format)
 ```
 cd /home/claude/hello-world/sic
-SPEC=/home/claude/spec.json OUT=/home/claude/short.mp4 bash make_short.sh
+SPEC=/home/claude/spec.json OUT=/home/claude/short.mp4 bash make_dialogue.sh
 ```
+(~1–2 min. The old template maker `make_short.sh` is kept only as a fallback if the dialogue render fails.)
 (~3–5 min; downloads voice model from GitHub on first run.) Then check 2 frames, e.g.
 `ffmpeg -ss 3 -i /home/claude/short.mp4 -frames:v 1 /home/claude/f1.png` and one near the middle; Read them. If any caption overflows or is cut, shorten it and re-render.
 
