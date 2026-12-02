@@ -1,10 +1,11 @@
 # Thumbnail for long dialogue videos: frame from the video + big text.
 # Usage: python3 thumb_dialogue.py video.mp4 spec.json out.jpg   (spec "thumb": {tag, big, line1, line2})
+# Left text area is blurred so the video's card/subtitle doesn't clash with the big text.
 import sys, json, subprocess
 from PIL import Image, ImageDraw, ImageFont
 vid, specp, out = sys.argv[1:4]; th = json.load(open(specp)).get("thumb", {})
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(th.get("at", 3)), "-i", vid, "-frames:v", "1", "/tmp/_th.png"], check=True)
-im = Image.open("/tmp/_th.png").convert("RGBA").resize((1280, 720))
+im = Image.open("/tmp/_th.png").convert("RGBA").resize((1280, 720)); from PIL import ImageFilter; im.paste(im.crop((0, 0, 800, 720)).filter(ImageFilter.GaussianBlur(18)), (0, 0))
 sh = Image.new("RGBA", (1280, 720)); sd = ImageDraw.Draw(sh)
 for x in range(0, 820): sd.line((x, 0, x, 720), fill=(6, 10, 24, int(235 * max(0, 1 - x / 820) ** 0.6)))
 im.alpha_composite(sh); d = ImageDraw.Draw(im)
