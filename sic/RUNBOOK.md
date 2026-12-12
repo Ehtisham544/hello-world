@@ -2,57 +2,45 @@
 
 Channel: **Scholarships in China (SIC)** — @scholarshipsinchina-sic — channel ID `UC2SR24QYqYCaqp8wBYR70Qw`.
 Owner (SHAM) gave full control: research, script, render and post **without asking**. Make exactly ONE Short per run.
+Growth strategy (12 Dec 2026, from channel analytics + competitor research): https://claude.ai/artifact/2LkUL32buCCm9ZLHLc8Det
+Key findings behind these rules: problem-solving / comparison Shorts get 2–5x the views of single-university announcements; our 55 s Shorts were watched only 38–48%; the cartoon dialogue format got half the views of the real-footage format; viral Shorts in this niche are 15–35 s of real footage with one idea.
 
 ## 0. Setup
 1. Attach the repo (add_repo owner `Ehtisham544`, repo `hello-world`, access `push`) and clone:
    `git clone --depth 1 https://github.com/Ehtisham544/hello-world /home/claude/hello-world`
-2. Read `sic/posted.md` (log of everything already posted). Never repeat a university/scholarship posted in the last 60 days, and never repeat a tips topic.
+2. Read `sic/posted.md` (log of everything already posted). Never repeat a topic/angle posted in the last 60 days.
+3. Check `media/host/` for new clips of SHAM (see `media/host/README.md`). If an unused host clip exists, build today's Short around it (step 3b) instead of a voice-only Short.
 
-## 1. Pick the topic (by slot, from the prompt)
-- FIRST read `CONTENT_POOL.md` (repo root) and follow its rotation rules — the channel covers ALL funded opportunities in China, not only CSC.
-- Since 22 Nov 2026 the channel posts **2 Shorts a day** (YouTube anti-mass-production policy): **Slot A (morning):** one funded opportunity from the pool (categories 1–10 and 12): CSC tracks, provincial/city scholarships, university scholarships, Confucius Institute, MOFCOM, elite programs (Schwarzman, Yenching…), interesting programs, fellowships, postdocs, careers/jobs after a PhD. Slot A must not repeat the previous day's Slot A category.
-  Source ideas: https://cscguideofficials.com/ (latest posts), then VERIFY on the official university admission page or campuschina.org / studyinchina.csc.edu.cn.
-  Prefer scholarships whose deadline is still open. Prefer well-known universities.
-- **Slot C (evening):** a practical how-to / tips Short for scholarship applicants, rotating topics, e.g.: how to email a Chinese professor for an acceptance letter; CSC documents checklist; study plan tips; recommendation letters; Type A vs Type B; how to find your agency number; physical exam form; police certificate; common mistakes that get CSC applications rejected; IELTS vs HSK requirements; stipend amounts by level; best months to apply; how to pick universities; life on a CSC scholarship.
-- Only state facts you confirmed in a source fetched this run. Standard Chinese Government Scholarship stipends may be stated for CSC programs: Bachelor CNY 2,500, Master CNY 3,000, PhD CNY 3,500 per month. Never invent deadlines, agency numbers or amounts — if unconfirmed, leave them out.
-- Audience is students from ALL countries (not only Pakistan). English.
+## 1. Pick the topic — 1 Short per day, rotate these pillars (never the same pillar two days running)
+1. **Solve one problem (about 40% of days):** professor email/acceptance letter, documents (one document per Short), study plan, recommendation letters, Type A vs Type B, agency number, physical exam form, police certificate, rejection reasons, HSK vs IELTS, interview tips, visa steps, arrival steps.
+2. **Comparison / myth-buster (about 25%):** "X vs Y" (CSC vs university scholarship, Type A vs B, Beijing vs Shanghai, Master's vs PhD stipend, China vs Korea GKS vs Japan MEXT), "Do you need an agent? No", "Is IELTS required? Not always".
+3. **Real student life in China (about 20%):** what the stipend buys, dorm life, canteen food costs, a day on campus, cost of living, part-time rules. Use `bg` tags campus / china / city / students / money.
+4. **Big opportunity alert (about 15%):** ONLY major or multi-university programs (CSC opening, ANSO, Schwarzman, Yenching, provincial government scholarships) or roundups ("3 China scholarships without IELTS"). No single small-university announcements — they got 2–50 views.
+- Use `CONTENT_POOL.md` for opportunity ideas and verify every fact on official sources fetched this run (official university page, campuschina.org / studyinchina.csc.edu.cn, embassy pages). Standard CSC stipends may be stated: Bachelor CNY 2,500, Master CNY 3,000, PhD CNY 3,500 per month. Never invent deadlines, agency numbers or amounts.
+- Audience: students from Pakistan, India, Bangladesh, Africa and everywhere else. About 1 in 3 Shorts may name an audience in the hook/title ("Pakistani students:", "From Africa?") when the fact applies to them.
+- Prefer topics that worked before: check the views column in recent `sic/posted.md` rows if present; repeat a winning topic with a NEW angle.
 
-## 1b. Keep every video fresh (owner's rule: every video must be NEW, different content)
-- Different scholarship/university/topic from everything in `sic/posted.md` (60 days for scholarships, never for tips).
-- Vary the HOOK style every time and never reuse a hook from the last 15 rows of posted.md. Rotate styles: question ("What if…?"), shocking fact ("This university pays you ¥3,500 a month"), urgency ("Deadline in 30 days!"), myth-buster ("You DON'T need an agent"), countdown ("3 things…"), "Stop scrolling if you want to study in China…".
-- Vary title wording and the order/angle of facts (eligibility-first, money-first, steps-first, deadline-first). Vary emojis.
+## 1b. Hooks and titles (every video fresh)
+- The hook is ONE line, on screen in the first second and spoken in the first 2 seconds: a question, a surprising number, or a "vs". Never reuse a hook from the last 15 rows of posted.md.
+- Title = curiosity question or bold claim + keyword + `#shorts`, ≤ 70 characters before the hashtag (e.g. "CSC Type A or Type B: which one wins? #shorts", "Does China really pay you to study? #shorts").
 
-## 1c. (Retired) template rotation — only for the fallback template maker
-Set `"style": N` in the spec, where N = (video number NNN) mod 4 → 0 classic (gold/red, male US voice), 1 ocean (blue, British male voice), 2 boxed (white caption boxes, deep male voice), 3 sunset (orange/purple, female voice). Also vary the number of beats (13–19), the order of information and the hook style, so no two consecutive videos have the same structure.
+## 2. Write the spec (real-footage Shorts) — like `sic/example_spec.json` but SHORT
+`{"header": "...", "style": N, "beats": [ {"say": ..., "cap": ..., "emo": ..., "bg": ...}, ... ]}`
+- **20–35 seconds total: 7–11 beats.** One idea only. Beat 1 = the hook. The last beat must flow back into the first so the Short loops (e.g. last line "…and that's why the answer is" → loops to the hook question). NO "save this / follow" beats — they cause swipe-aways; put the follow call in the description instead.
+- `style`: N = NNN mod 4 (rotates colours/voice for variety).
+- `header`: topic pill, UPPERCASE, ≤ 28 chars. `say`: spoken text, 1 short sentence per beat; spell out numbers, space acronyms ("C S C", "P H D"). `cap`: ≤ 3 lines, ≤ 18 chars per line, ONE `*gold*` phrase. `emo`: one common emoji. Optional money counter beat: `"cap": "+ *¥{n}*\nevery month", "count": 3500`.
+- `bg` (real footage): set it on every beat to match what is said — students, study, exam, campus, city, china, graduation, documents, money (see `media/index.json`; `media/host/` clips of SHAM are listed there too once added).
+- The dialogue (cartoon) format is RETIRED for Shorts (it got half the views). `sic/dialogue.py` stays only for reference.
 
-## 2. (Fallback only) old beats spec — use 2b instead — see `sic/example_spec.json`
-`{"header": "...", "beats": [ {"say": ..., "cap": ..., "emo": ...}, ... ]}`
-- `header`: topic pill, UPPERCASE, max ~28 chars, e.g. `"WUHAN UNIVERSITY  ·  CSC 2027"` or `"CSC TIPS"`.
-- 14–19 beats, total voice ≈ 45–58 s. Beat 1 = scroll-stopping hook (question / bold promise). Last two beats: "Save this and send it to a friend who needs it." and "Follow for a new fully funded scholarship every day."
-- `say`: spoken text. Spell out numbers ("three thousand five hundred"), space acronyms ("C S C", "P H D", "H S K"), keep each beat 1 short sentence.
-- `cap`: on-screen text, max 3 lines (use `\n`), max ~18 characters per line, wrap ONE key phrase per beat in `*stars*` (gold).
-- `emo`: one common emoji per beat (🎓🌍💸✅🏠🏥🤔📊📝⏰🔖🔔1️⃣2️⃣3️⃣📧📄✈️🇨🇳 etc.).
-- Optional money counter beat: `"cap": "+ *¥{n}*\nevery month", "count": 3500`.
-
-## Real-footage backgrounds (media library)
-Each beat/slide automatically gets a matching real background video/photo from `media/` (tags: students, study, exam, campus, city, china, graduation, documents, money) chosen from its text. To force one, add `"bg": "<tag>"` to a beat (Shorts) or to a slide/item (long videos), e.g. `"bg": "money"` for stipend lines, `"documents"` for document lists, `"graduation"` for wins/CTA, `"city"`/`"china"` for places, `"campus"` for universities. Use a variety of tags across the video.
-
-## 2b. ALL Shorts use the DIALOGUE format (owner's decision, 1 Dec 2026)
-Every Short (Slot A and Slot C) is a conversation between a curious student ("S") and Lumi, the channel's lantern-robot guide ("L"), with animated info cards. Write the spec like `sic/example_dialogue_spec.json` (this replaces the old beats spec and `style`):
-- `"format": "short"`. Variety (YouTube anti-template policy): `"student"` = "f" when NNN is even, "m" when odd; `"scene"` = "dusk" when (NNN // 2) is even, else "night".
-- 9–13 lines, total ≈ 40–55 s. Line 1: the student asks the hook question (vary the hook style as in 1b). Lumi answers with the facts; the student asks the follow-ups viewers would ask. Last line: a short student reaction. Vary which card types you use and their order between videos.
-- `say`: spoken text (spell out numbers, space acronyms). `sub`: on-screen subtitle, ≤ 45 characters.
-- `card` types: `title` {kicker ≤ 18 chars, big ≤ 7 chars, stamp ≤ 14 chars}; `checklist` {title, items ≤ 4, each ≤ 24 chars, optional "pending": true to show unticked before the answer}; `payslip` {title, rows [[label, number]] ≤ 3, "reveal": 0 before / 1 when the amounts are said, optional "cur" (default "¥"), "label"}; `steps` {title, items ≤ 3, each ≤ 28 chars, optional "pending"}; `warning` {title, big ≤ 3 chars, text ≤ 30 chars}. Card titles ≤ 16 chars, CAPS.
-- `end`: {line1, line2, line3} share/follow ending (vary the wording).
-
-## 3. Render (dialogue format)
+## 3. Render
 ```
 cd /home/claude/hello-world/sic
-SPEC=/home/claude/spec.json OUT=/home/claude/short.mp4 bash make_dialogue.sh
+SPEC=/home/claude/spec.json OUT=/home/claude/short.mp4 bash make_short.sh
 ```
-(~1–2 min. The old template maker `make_short.sh` is kept only as a fallback if the dialogue render fails.)
-(~3–5 min; downloads voice model from GitHub on first run.) Then check 2 frames, e.g.
-`ffmpeg -ss 3 -i /home/claude/short.mp4 -frames:v 1 /home/claude/f1.png` and one near the middle; Read them. If any caption overflows or is cut, shorten it and re-render.
+Check the duration is 20–36 s (`ffprobe`) and Read 2 frames (`ffmpeg -ss T -i /home/claude/short.mp4 -frames:v 1 f.png`): captions must fit and be readable. Too long → cut beats and re-render.
+
+## 3b. Shorts built on SHAM's own clips (when `media/host/` has an unused clip)
+Use his clip as the main video (his voice, his face). Cut it to 20–40 s, burn in big captions of what he says (write them from his words; keep them short), add the topic pill and brand line, and add matching real footage only as short cut-aways. Mark the clip as used in `media/host/README.md`. In the description, say it's SHAM, a former Belt and Road scholarship student at Sichuan University.
 
 ## 4. Host the file (public link for YouTube)
 Name: `sic-NNN-slug.mp4` (NNN = next number from posted.md).
