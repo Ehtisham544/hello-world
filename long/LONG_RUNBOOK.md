@@ -13,22 +13,23 @@ Take the FIRST row in `long/long_topics.md` with status `todo` (or `ready` = alr
 Use official sources (campuschina.org, studyinchina.csc.edu.cn, university admission pages, Chinese embassy/consulate notices, provincial government pages) plus https://cscguideofficials.com/ for leads. Only state facts confirmed in a source fetched this run. Never invent deadlines, agency numbers, amounts. Audience: students from all countries, English.
 Standard Chinese Government Scholarship stipends (OK to state): Bachelor CNY 2,500 / Master 3,000 / PhD 3,500 per month.
 
-## 3. Write the spec — DIALOGUE format (owner's decision, 1 Dec 2026)
-Long videos use the same student + Lumi dialogue format as the Shorts, in widescreen. Write a spec like `sic/example_dialogue_spec.json` with:
-- `"format": "long"`, `"student"`: alternate "m"/"f" between long videos, `"scene"`: alternate "night"/"dusk".
-- `"thumb"`: {"tag": "FULLY FUNDED" (or similar ≤ 16 chars), "big": ≤ 9 chars (e.g. "CSC 2027", "TOP 10"), "line1"/"line2": ≤ 13 chars each, CAPS, "at": 3}.
-- 90–130 lines, ≈ 1,250–1,450 spoken words total (8–10 min). Structure: 2–4 intro lines (student hook question + Lumi promises what the video covers + "save this video"), then 7–9 chapters. Each chapter starts with a line from Lumi whose card is `{"type":"chapter","num":"01","title":"<chapter title ≤ 32 chars>"}` and whose `say` names the chapter; then 8–14 lines of conversation with the info cards (same card types and limits as the Shorts runbook 2b: title, checklist, payslip, steps, warning). The student asks realistic follow-up questions; Lumi explains clearly. End with a recap, "subscribe" line and a comment prompt; `end` card text.
-- `say` natural spoken English; `sub` ≤ 60 characters.
+## 3. Write the spec — real-footage slides (strategy of 12 Dec 2026; the dialogue format is retired)
+Long videos are SEARCH guides. Topic = a phrase people actually search (e.g. "CSC scholarship 2027 complete guide for Pakistani students", "how to find a Chinese professor for an acceptance letter", "fully funded scholarships in China without IELTS", "ANSO scholarship step by step", "CSC vs university scholarship"). Strategy doc: https://claude.ai/artifact/2LkUL32buCCm9ZLHLc8Det
+Write a spec like `long/example_long_spec.json`: `{"title", "thumb": {"tag","big","line1","line2","emo"}, "slides": [...]}`
+- Slide kinds: `intro` (title, sub, 2–3 voice items: hook question + what the video covers + "save this video"), `chapter` (num, title, 1 short voice item), `list` (chapter label, title, 3–6 items each `say`, `b` ≤ 42 chars with one `*gold*` phrase, `emo`, optional `bg`), `outro` (recap + subscribe + one comment question, e.g. "Which country are you from?").
+- **12–15 minutes ≈ 1,800–2,200 spoken words, 9–12 chapters.** Show the real process concretely: which portal page, which field, which document, in order; include a "mistakes to avoid" chapter and an FAQ chapter built from real comment questions (read recent comments with the Zapier YouTube API as in `sic/COMMENTS_RUNBOOK.md`).
+- `bg` per item from the media library (students, study, exam, campus, city, china, graduation, documents, money; plus `media/host/` clips of SHAM when listed in `media/index.json`).
+- If `media/host/` contains an unused intro clip of SHAM, put it at the start (see `media/host/README.md`) — a real face is the strongest trust signal.
+- Thumb: `big` ≤ 9 chars ("CSC 2027", "NO IELTS"), `line1`/`line2` ≤ 13 chars, CAPS.
 
 ## 4. Render
 ```
-cd /home/claude/hello-world/sic
-SPEC=/home/claude/long_spec.json OUT=/home/claude/long.mp4 bash make_dialogue.sh > /tmp/long_render.log 2>&1 &
+cd /home/claude/hello-world/long
+LSPEC=/home/claude/long_spec.json OUT=/home/claude/long.mp4 THUMB=/home/claude/thumb.jpg bash make_long.sh > /tmp/long_render.log 2>&1 &
 ```
-Run it in the background and poll (`tail /tmp/long_render.log`) — it takes ~10–20 min. Chapters are written to `/home/claude/long.mp4.chapters.txt` (use them in the description). Then make the thumbnail:
-`python3 /home/claude/hello-world/sic/thumb_dialogue.py /home/claude/long.mp4 /home/claude/long_spec.json /home/claude/thumb.jpg`
-Check 3 frames of the video and the thumbnail (Read them): no overflowing text.
-Before hosting: the mp4 must be under 95 MB (GitHub limit). If larger, re-encode: `ffmpeg -i in.mp4 -c:v libx264 -crf 28 -preset veryfast -c:a copy out.mp4`.
+Run it in the background and poll (`tail -3 /tmp/long_render.log`) — 12–15 min of video takes roughly 20–35 min to render. Chapter timestamps print at the end (also `long/chapters.txt`). Check 3 frames and the thumbnail (Read them): no overflowing text.
+Before hosting: the mp4 must be under 95 MB (GitHub limit). If larger, re-encode: `ffmpeg -i in.mp4 -c:v libx264 -crf 28 -preset veryfast -c:a copy out.mp4` (repeat with -crf 30 if still too big).
+Title = the search phrase first, then the promise, ≤ 100 chars: "CSC Scholarship 2027 Complete Guide for Pakistani Students (Step by Step)".
 
 ## 5. Host (public links) on branch `long-videos` (keep only the newest files)
 ```
