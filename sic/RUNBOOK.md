@@ -12,17 +12,21 @@ Key findings behind these rules: problem-solving / comparison Shorts get 2–5x 
 3. Check `media/host/` for new clips of SHAM (see `media/host/README.md`). If an unused host clip exists, build today's Short around it (step 3b) instead of a voice-only Short.
 
 ## 1. Pick the topic — 1 Short per day, rotate these pillars (never the same pillar two days running)
-1. **Solve one problem (about 40% of days):** professor email/acceptance letter, documents (one document per Short), study plan, recommendation letters, Type A vs Type B, agency number, physical exam form, police certificate, rejection reasons, HSK vs IELTS, interview tips, visa steps, arrival steps.
+First read the newest section of `sic/LEARNINGS.md` (weekly analytics findings) — it overrides older guidance here.
+1. **Solve one problem (about 50% of days — our proven winner):** pre-application steps first: professor email/acceptance letter, pre-admission letter, documents (one document per Short), study plan, recommendation letters, Type A vs Type B, agency number, physical exam form, police certificate, notarization, rejection reasons, HSK vs IELTS, CSCA, interview tips, portal step-by-step.
 2. **Comparison / myth-buster (about 25%):** "X vs Y" (CSC vs university scholarship, Type A vs B, Beijing vs Shanghai, Master's vs PhD stipend, China vs Korea GKS vs Japan MEXT), "Do you need an agent? No", "Is IELTS required? Not always".
-3. **Real student life in China (about 20%):** what the stipend buys, dorm life, canteen food costs, a day on campus, cost of living, part-time rules. Use `bg` tags campus / china / city / students / money.
-4. **Big opportunity alert (about 15%):** ONLY major or multi-university programs (CSC opening, ANSO, Schwarzman, Yenching, provincial government scholarships) or roundups ("3 China scholarships without IELTS"). No single small-university announcements — they got 2–50 views.
+3. **Real student life in China (about 15%):** what the stipend buys, dorm life, canteen food costs, a day on campus, cost of living. Use `bg` tags campus / china / city / students / money.
+4. **Big opportunity alert (about 10%):** ONLY major or multi-university programs (CSC opening, ANSO, Schwarzman, Yenching, provincial government scholarships) or roundups ("3 China scholarships without IELTS"). No single-university announcements — in Dec 2026 they got median 28 views and 30% watched.
+- **Application season (December–April): no post-arrival topics** (insurance, annual review, stipend payment rules, residence permit, first week in China, internships). They got 6–36 views in December. Bring them back from May.
+- Winners to re-angle (new angle, never the same hook): Type A vs Type B, pre-admission letter, medical-form mistakes, recommendation letters, emailing professors, agency number, "5 mistakes" lists, study plan.
 - Use `CONTENT_POOL.md` for opportunity ideas and verify every fact on official sources fetched this run (official university page, campuschina.org / studyinchina.csc.edu.cn, embassy pages). Standard CSC stipends may be stated: Bachelor CNY 2,500, Master CNY 3,000, PhD CNY 3,500 per month. Never invent deadlines, agency numbers or amounts.
 - Audience: students from Pakistan, India, Bangladesh, Africa and everywhere else. About 1 in 3 Shorts may name an audience in the hook/title ("Pakistani students:", "From Africa?") when the fact applies to them.
 - Prefer topics that worked before: check the views column in recent `sic/posted.md` rows if present; repeat a winning topic with a NEW angle.
 
 ## 1b. Hooks and titles (every video fresh)
 - The hook is ONE line, on screen in the first second and spoken in the first 2 seconds: a question, a surprising number, or a "vs". Never reuse a hook from the last 15 rows of posted.md.
-- Title = curiosity question or bold claim + keyword + `#shorts`, ≤ 70 characters before the hashtag (e.g. "CSC Type A or Type B: which one wins? #shorts", "Does China really pay you to study? #shorts").
+- Hook styles ranked by % watched (Dec 2026 data): (1) "N mistakes that ruin / make X invalid" (92%), (2) "Where to find X" / one concrete answer that loops back (agency number: 136%), (3) "X vs Y", (4) "N steps to get X". Weakest: "Lumi, …?" dialogue questions and "this university pays you…" claims (26–31%).
+- Title = **search keyword first** (people find our Shorts through YouTube search more than the Shorts feed), then the curiosity question or bold claim, + `#shorts`, ≤ 70 characters before the hashtag (e.g. "CSC study plan: 3 mistakes that get you rejected #shorts", "CSC Type A or Type B: which one wins? #shorts"). Real search terms that reach us: "csc scholarship", "study plan for csc scholarship", "recommendation letter for scholarship", "pre admission letter for csc", "csca", "csc type b".
 
 ## 2. Write the spec (real-footage Shorts) — like `sic/example_spec.json` but SHORT
 `{"header": "...", "style": N, "beats": [ {"say": ..., "cap": ..., "emo": ..., "bg": ...}, ... ]}`
