@@ -2,6 +2,8 @@
 
 Not posted because the Zapier connector needs reconnecting (and Metricool has no YouTube connected). Next run: if Zapier works, post this one first (topic is still fresh), then log it as 049 in posted.md and delete this file.
 
+2026-12-19 run: still NOT posted — Zapier still needs reconnecting and Metricool still has no social network connected. No new Short rendered (049 is ready and fresh; stacking unpostable videos would waste topics). Video URL re-checked: 200 OK.
+
 Pillar: comparison/myth-buster (re-angle of winner 017 pre-admission letter).
 Video: https://raw.githubusercontent.com/Ehtisham544/hello-world/videos/sic-049-type-a-pre-admission.mp4 (33 s)
 Hook: Applying through your embassy? You still need this letter.
