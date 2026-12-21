@@ -6,6 +6,8 @@ Not posted because the Zapier connector needs reconnecting (and Metricool has no
 
 2026-12-20 run: still NOT posted — Zapier connector still needs reconnecting (3rd day); Metricool still has no social network connected. No new Short rendered. Video URL re-checked: 200 OK.
 
+2026-12-21 run: still NOT posted — Zapier connector still needs reconnecting; Metricool still has no social network connected. No new Short rendered. Hosted video re-downloaded and checked. Note: the repo's default branch is currently `sic-test` (no sic/ folder), so a plain clone misses this runbook; clone with `-b main` until the default is set back to `main`.
+
 Pillar: comparison/myth-buster (re-angle of winner 017 pre-admission letter).
 Video: https://raw.githubusercontent.com/Ehtisham544/hello-world/videos/sic-049-type-a-pre-admission.mp4 (33 s)
 Hook: Applying through your embassy? You still need this letter.
