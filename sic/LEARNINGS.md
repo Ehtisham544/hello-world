@@ -2,6 +2,16 @@
 
 Written by the weekly analytics run. Shorts and long-video runs: read the newest section before picking a topic.
 
+## 21 Dec 2026 — NO ANALYTICS THIS WEEK (Zapier disconnected)
+
+No performance numbers could be read, so this section contains no findings about topics, hooks or lengths. **Keep following the 14 Dec section below**; pillar weights, hook ranking and the long-video order are unchanged.
+
+- **Why:** the Zapier connector (YouTube Analytics, video stats, uploads) needs reconnecting. Metricool has no social network connected, and the public YouTube pages could not be opened from this run.
+- **Output gap:** the last Short posted was 048 on 15 Dec. By the repo log, nothing was logged as uploaded on 16–21 Dec. When the next numbers arrive, read any fall in views from 16 Dec onward against this gap before blaming a topic or format.
+- **Waiting to upload, in this order, once Zapier works:** Short 049 (`sic/pending/049-type-a-pre-admission.md`), then long video 005 study plan (`long/pending/005-study-plan.md`).
+- **Still unjudged:** the 20–35 s Shorts 045–048 against the 70% watched target, and long video 015 (Pakistan HEC guide). The 14 Dec run said to judge the short format this week; that moves to the next run with data.
+- **Next analytics run:** pull 28 days as usual, and compare 12–18 Dec with 5–11 Dec (714 views, 5 subscribers gained) as well as the newest week, so this missed week is covered.
+
 ## 14 Dec 2026 — week of 5–11 Dec (latest days YouTube has reported; 12–13 Dec not in yet)
 
 Numbers: **714 views (≈102/day), 5 subscribers gained** vs 1,024 views (≈146/day) and 2 subs the week before. 28 days: ≈2,640 views, 10 subs gained (channel shows 8 subs). Shorts average 49.7% watched; long videos 32.6%.
