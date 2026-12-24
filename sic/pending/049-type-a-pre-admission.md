@@ -31,3 +31,5 @@ Tags: csc scholarship, pre admission letter for csc scholarship, csc type a, chi
 Settings: public, category 27, not made for kids, en/en, notify subscribers, AI disclosure (containsSyntheticMedia: true).
 
 2026-12-22 run: still NOT posted — Zapier connector still needs reconnecting (5th day without uploads since 048 on 15 Dec); Metricool still has no social network connected. No new Short rendered. Video URL re-checked: 200 OK.
+
+2026-12-24 run: still NOT posted — Zapier connector still needs reconnecting (no uploads since 048 on 15 Dec); Metricool still has no social network connected. No new Short rendered. Video URL re-checked: 200 OK (13.6 MB).
